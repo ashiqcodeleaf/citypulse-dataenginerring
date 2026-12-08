@@ -40,6 +40,7 @@ New to Data Engineering or preparing for interviews? Read the full guide set in 
 - [05 — Data Engineering Interview Playbook (15+ Q&As & Cloud Scaling)](docs/05-interview-prep.md)
 - [06 — Resume & Recruiter Guide](docs/06-resume-guide.md)
 - [07 — Scoring Formulas, Interactive Modes & Data Processing Logic](docs/07-scoring-and-processing-logic.md)
+- [08 — Project Structure, Data Sources & Database Storage](docs/08-project-structure-and-storage.md)
 
 ---
 

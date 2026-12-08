@@ -13,3 +13,4 @@ Whether you are **learning Data Engineering from scratch** or **preparing for te
 | 5 | [05 — Data Engineering Interview Playbook](05-interview-prep.md) | 30-second & 2-minute pitches, 15+ real interview Q&As mapped to your code, cloud scaling blueprint, and whiteboard checklist |
 | 6 | [06 — Resume & Recruiter Guide](06-resume-guide.md) | Plain-English summary and ready-to-copy resume bullet points for Data Engineer, Analytics Engineer, and Data Analyst roles |
 | 7 | [07 — Scoring Formulas, Interactive Modes & Data Processing Logic](07-scoring-and-processing-logic.md) | Exact formulas for EPA bands, rolling averages, Z-scores, Pearson `r`, diurnal matrix, interactive dashboard modes, and DLQ validation rules |
+| 8 | [08 — Project Structure, Data Sources & Database Storage](08-project-structure-and-storage.md) | What each folder contains, exact Open-Meteo API sources, Parquet data lake layout, and DuckDB Silver/Gold warehouse schema |
