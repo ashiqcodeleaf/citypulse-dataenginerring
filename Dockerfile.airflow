@@ -1,0 +1,10 @@
+FROM apache/airflow:2.10.4-python3.12
+
+RUN pip install --no-cache-dir \
+    requests \
+    pandas \
+    pyarrow \
+    duckdb \
+    dbt-duckdb \
+    pydantic \
+    kafka-python-ng

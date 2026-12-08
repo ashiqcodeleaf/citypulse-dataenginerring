@@ -1,0 +1,20 @@
+select
+    observation_id,
+    city_id,
+    observed_date,
+    observed_at_utc,
+    observed_hour_utc,
+    temperature_c,
+    relative_humidity_pct,
+    wind_speed_kmh,
+    pm2_5_ugm3,
+    pm10_ugm3,
+    us_aqi,
+    aqi_category,
+    rolling_24h_avg_aqi,
+    rolling_7d_avg_aqi,
+    aqi_hourly_delta,
+    aqi_z_score,
+    is_aqi_anomaly,
+    ingested_at_utc
+from {{ ref('int_hourly_aqi_enriched') }}

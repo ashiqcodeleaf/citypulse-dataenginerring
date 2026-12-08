@@ -1,0 +1,6 @@
+city_id,city_name,state,region,latitude,longitude,population_millions,climate_zone
+delhi,Delhi,Delhi NCT,North,28.61,77.21,32.9,Semi-Arid
+mumbai,Mumbai,Maharashtra,West,19.08,72.88,21.3,Tropical Wet
+bengaluru,Bengaluru,Karnataka,South,12.97,77.59,13.6,Tropical Savanna
+chennai,Chennai,Tamil Nadu,South,13.08,80.27,11.9,Tropical Wet and Dry
+kolkata,Kolkata,West Bengal,East,22.57,88.36,15.3,Tropical Wet and Dry

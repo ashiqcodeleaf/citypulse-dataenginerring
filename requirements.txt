@@ -1,0 +1,11 @@
+requests
+pandas
+pyarrow
+duckdb
+dbt-duckdb
+pydantic
+streamlit
+plotly
+kafka-python-ng
+pytest
+ruff

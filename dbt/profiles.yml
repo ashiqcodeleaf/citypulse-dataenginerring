@@ -1,0 +1,7 @@
+citypulse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: '../data/citypulse.duckdb'
+      threads: 4

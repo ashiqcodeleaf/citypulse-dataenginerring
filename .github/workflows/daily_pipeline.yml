@@ -1,0 +1,41 @@
+name: CityPulse Daily Scheduled ELT
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+jobs:
+  scheduled-elt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv & Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python -r requirements.txt
+
+      - name: Ingest Bronze weather & air quality (3 days)
+        run: .venv/bin/python ingestion/weather.py --days 3
+
+      - name: Build Silver & Gold warehouse with dbt
+        working-directory: dbt
+        run: ../.venv/bin/dbt build --profiles-dir . --no-version-check
+
+      - name: Generate dbt lineage docs
+        working-directory: dbt
+        run: ../.venv/bin/dbt docs generate --profiles-dir . --no-version-check
+
+      - name: Upload dbt docs & manifest artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: citypulse-dbt-docs
+          path: dbt/target/
+          retention-days: 7

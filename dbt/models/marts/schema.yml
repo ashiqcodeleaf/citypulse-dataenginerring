@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: dim_city
+    description: "City dimension with geographic, regional, and climate attributes."
+    columns:
+      - name: city_id
+        description: "Primary key for city."
+        data_tests:
+          - unique
+          - not_null
+      - name: region
+        description: "Geographic region of India."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['North', 'West', 'South', 'East']
+
+  - name: dim_date
+    description: "Date dimension derived from observed weather dates."
+    columns:
+      - name: date_key
+        description: "Primary key calendar date."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_hourly_air_quality
+    description: "Hourly air quality and weather fact table with rolling averages and anomaly flags."
+    columns:
+      - name: observation_id
+        description: "Primary key of hourly city observation."
+        data_tests:
+          - unique
+          - not_null
+      - name: city_id
+        description: "Foreign key to dim_city."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_city')
+                field: city_id
+      - name: observed_date
+        description: "Foreign key to dim_date."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: aqi_category
+        description: "US EPA AQI classification band."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Good'
+                  - 'Moderate'
+                  - 'Unhealthy for Sensitive Groups'
+                  - 'Unhealthy'
+                  - 'Very Unhealthy'
+                  - 'Hazardous'
+
+  - name: mart_city_daily_summary
+    description: "Daily city-level air quality and weather KPIs with daily AQI ranking."
+    columns:
+      - name: city_id
+        description: "City identifier."
+        data_tests:
+          - not_null
+      - name: observed_date
+        description: "Calendar date."
+        data_tests:
+          - not_null
+      - name: avg_aqi
+        description: "Mean daily US AQI."
+        data_tests:
+          - not_null
+      - name: daily_aqi_rank
+        description: "Daily city rank by mean AQI (1 = highest pollution)."
+        data_tests:
+          - not_null

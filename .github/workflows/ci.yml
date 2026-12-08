@@ -1,0 +1,41 @@
+name: CityPulse CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  lint-test-dbt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv & Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          uv venv --python 3.12 .venv
+          uv pip install --python .venv/bin/python -r requirements.txt
+
+      - name: Lint with Ruff
+        run: .venv/bin/ruff check .
+
+      - name: Run unit tests with Pytest
+        run: .venv/bin/pytest -v
+
+      - name: Ingest sample Bronze data (2 days)
+        run: .venv/bin/python ingestion/weather.py --days 2
+
+      - name: Run dbt build (Silver + Gold + 25 data tests)
+        working-directory: dbt
+        run: ../.venv/bin/dbt build --profiles-dir . --no-version-check
+
+      - name: Generate dbt docs catalog
+        working-directory: dbt
+        run: ../.venv/bin/dbt docs generate --profiles-dir . --no-version-check

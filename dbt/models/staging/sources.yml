@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Raw Hive-partitioned weather and air quality Parquet files ingested from Open-Meteo."
+    tables:
+      - name: weather_air_quality
+        description: "Hourly weather and US AQI observations partitioned by city and UTC date."
+        meta:
+          external_location: "read_parquet('../data/bronze/city=*/date=*/data.parquet', hive_partitioning=true)"

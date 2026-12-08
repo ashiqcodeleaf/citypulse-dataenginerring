@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_weather_air_quality
+    description: "Cleaned and deduplicated hourly weather and air quality observations (Silver layer)."
+    columns:
+      - name: observation_id
+        description: "Deterministic MD5 surrogate key of (city_id, observed_at_utc)."
+        data_tests:
+          - unique
+          - not_null
+      - name: city_id
+        description: "Lowercase city identifier."
+        data_tests:
+          - not_null
+      - name: observed_at_utc
+        description: "Observation timestamp in UTC."
+        data_tests:
+          - not_null
+      - name: us_aqi
+        description: "US Air Quality Index."
+        data_tests:
+          - not_null
