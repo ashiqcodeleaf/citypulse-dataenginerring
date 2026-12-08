@@ -2,24 +2,50 @@
 
 A 100% free, production-style Data Engineering & Full-Stack Analytics platform tracking hourly weather and US Air Quality Index (AQI) telemetry across 5 Indian metro cities (`Delhi`, `Mumbai`, `Bengaluru`, `Chennai`, `Kolkata`).
 
+## Screenshots
+
+### Telemetry Dashboard (`http://localhost:8000`)
+![CityPulse Telemetry Dashboard](docs/assets/dashboard-overview.png)
+
+### Medallion Architecture Lineage View
+![CityPulse Medallion Lineage](docs/assets/medallion-lineage.png)
+
+### FastAPI OpenAPI / Swagger Docs (`http://localhost:8000/docs`)
+![CityPulse FastAPI Swagger](docs/assets/api-swagger.png)
+
+---
+
+## Documentation & Interview Prep (`docs/`)
+
+New to Data Engineering or preparing for interviews? Start here:
+- [Documentation Index](docs/README.md)
+- [01 — Problem, Architecture & Tech Stack](docs/01-problem-and-architecture.md)
+- [02 — Data Pipeline Deep Dive (Bronze, Silver, Gold & Streaming)](docs/02-data-pipeline-deep-dive.md)
+- [03 — Orchestration (Airflow), Docker & CI/CD](docs/03-orchestration-and-cicd.md)
+- [04 — Step-by-Step Runbook](docs/04-how-to-run.md)
+- [05 — Data Engineering Interview Playbook (15+ Q&As & Cloud Scaling)](docs/05-interview-prep.md)
+- [06 — Resume & Recruiter Guide](docs/06-resume-guide.md)
+
+---
+
 ## Architecture
 
 ```mermaid
 flowchart LR
-    API[Open-Meteo Weather & AQI APIs] --> ING[Batch Ingestion: ingestion/weather.py]
-    API --> PROD[Streaming Producer: streaming/producer.py]
-    PROD --> RP[Redpanda / Kafka Topic]
-    RP --> CONS[Micro-Batch Consumer: streaming/consumer.py]
-    CONS -->|Valid Events| BSTR[Bronze Stream Parquet]
-    CONS -->|Invalid Payloads| DLQ[Dead-Letter JSONL]
-    ING --> BRZ[Bronze Hive-Partitioned Parquet]
-    BRZ --> SIL[dbt Silver Views + Seed]
-    SIL --> GLD[dbt Gold Star Schema in DuckDB]
-    GLD --> FAST[FastAPI REST Backend: api/main.py]
-    FAST --> UI[React + TypeScript + Tailwind UI]
-    AF[Apache Airflow DAG] -.orchestrates.-> ING
-    AF -.orchestrates.-> GLD
-    CI[GitHub Actions CI/CD] -.ruff + pytest + dbt + vite.-> UI
+    API["Open-Meteo Weather & AQI APIs"] --> ING["Batch Ingestion: ingestion/weather.py"]
+    API --> PROD["Streaming Producer: streaming/producer.py"]
+    PROD --> RP["Redpanda / Kafka Topic"]
+    RP --> CONS["Micro-Batch Consumer: streaming/consumer.py"]
+    CONS -->|"Valid Events"| BSTR["Bronze Stream Parquet"]
+    CONS -->|"Invalid Payloads"| DLQ["Dead-Letter JSONL"]
+    ING --> BRZ["Bronze Hive-Partitioned Parquet"]
+    BRZ --> SIL["dbt Silver Views + Seed"]
+    SIL --> GLD["dbt Gold Star Schema in DuckDB"]
+    GLD --> FAST["FastAPI REST Backend: api/main.py"]
+    FAST --> UI["React + TypeScript + Tailwind UI"]
+    AF["Apache Airflow DAG"] -.->|"orchestrates"| ING
+    AF -.->|"orchestrates"| GLD
+    CI["GitHub Actions CI/CD"] -.->|"ruff + pytest + dbt + vite"| UI
 ```
 
 ## Tech Stack (100% Free / Open Source)
