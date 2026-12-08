@@ -2,22 +2,36 @@
 
 A 100% free, production-style Data Engineering & Full-Stack Analytics platform tracking hourly weather and US Air Quality Index (AQI) telemetry across 5 Indian metro cities (`Delhi`, `Mumbai`, `Bengaluru`, `Chennai`, `Kolkata`).
 
-## Screenshots
+## Screenshots (`images/`)
 
-### Telemetry Dashboard (`http://localhost:8000`)
-![CityPulse Telemetry Dashboard](docs/assets/dashboard-overview.png)
+### 1. Overview & Trends (`?tab=overview`)
+Hourly US AQI trajectory, 24h rolling averages, `Z ≥ 2.0` anomaly diamond markers, City Pollution Leaderboard, and India Spatial Telemetry Map:
 
-### Medallion Architecture Lineage View
-![CityPulse Medallion Lineage](docs/assets/medallion-lineage.png)
+![CityPulse Overview Dashboard](images/01-overview-dashboard.png)
 
-### FastAPI OpenAPI / Swagger Docs (`http://localhost:8000/docs`)
-![CityPulse FastAPI Swagger](docs/assets/api-swagger.png)
+### 2. Weather & Diurnal Patterns (`?tab=weather`)
+Meteorological driver scatter plot with live Pearson `r` (`-0.60` wind-vs-AQI correlation) and 24-hour City × UTC Hour Diurnal Cycle Matrix:
+
+![CityPulse Weather and Diurnal View](images/02-weather-diurnal.png)
+
+### 3. Anomaly Radar & EPA Severity (`?tab=anomalies`)
+100% stacked US EPA severity composition, 7-day rolling Z-score radar (`Z = 2.0` threshold), and searchable spike log:
+
+![CityPulse Anomaly Radar View](images/03-anomaly-radar.png)
+
+### 4. Medallion Lineage & Gold Warehouse Explorer (`?tab=warehouse`)
+End-to-end 5-stage pipeline lineage, DuckDB Gold table inventory, interactive table browser, and one-click CSV export:
+
+![CityPulse Lineage and Warehouse Explorer](images/04-lineage-warehouse.png)
+
+### 5. FastAPI Swagger / OpenAPI Docs (`/docs`)
+![CityPulse FastAPI Swagger](images/05-api-swagger.png)
 
 ---
 
 ## Documentation & Interview Prep (`docs/`)
 
-New to Data Engineering or preparing for interviews? Start here:
+New to Data Engineering or preparing for interviews? Read the full guide set in `docs/`:
 - [Documentation Index](docs/README.md)
 - [01 — Problem, Architecture & Tech Stack](docs/01-problem-and-architecture.md)
 - [02 — Data Pipeline Deep Dive (Bronze, Silver, Gold & Streaming)](docs/02-data-pipeline-deep-dive.md)
@@ -25,6 +39,7 @@ New to Data Engineering or preparing for interviews? Start here:
 - [04 — Step-by-Step Runbook](docs/04-how-to-run.md)
 - [05 — Data Engineering Interview Playbook (15+ Q&As & Cloud Scaling)](docs/05-interview-prep.md)
 - [06 — Resume & Recruiter Guide](docs/06-resume-guide.md)
+- [07 — Scoring Formulas, Interactive Modes & Data Processing Logic](docs/07-scoring-and-processing-logic.md)
 
 ---
 

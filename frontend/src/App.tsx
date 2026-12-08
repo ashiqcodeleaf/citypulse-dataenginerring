@@ -72,8 +72,16 @@ const NAV_ITEMS: Array<{ id: ViewTab; label: string; icon: typeof Activity }> = 
   { id: "warehouse", label: "Lineage & Warehouse", icon: Database },
 ];
 
+function getInitialTab(): ViewTab {
+  const param = new URLSearchParams(window.location.search).get("tab");
+  if (param === "overview" || param === "weather" || param === "anomalies" || param === "warehouse") {
+    return param;
+  }
+  return "overview";
+}
+
 export function App() {
-  const [activeTab, setActiveTab] = useState<ViewTab>("overview");
+  const [activeTab, setActiveTab] = useState<ViewTab>(getInitialTab);
   const [metadata, setMetadata] = useState<MetadataResponse | null>(null);
   const [hourly, setHourly] = useState<HourlyFact[]>([]);
   const [daily, setDaily] = useState<DailySummary[]>([]);
@@ -688,6 +696,7 @@ export function App() {
                                 dataKey={city}
                                 stroke={color}
                                 strokeWidth={2}
+                                isAnimationActive={false}
                                 dot={(dotProps) => {
                                   if (!showAnomalies) return <g key={`empty-${dotProps.index}`} />;
                                   const payload = dotProps.payload as {
@@ -728,6 +737,7 @@ export function App() {
                                   strokeOpacity={0.55}
                                   dot={false}
                                   legendType="none"
+                                  isAnimationActive={false}
                                 />
                               );
                             })}
@@ -882,6 +892,7 @@ export function App() {
                               data={filteredHourly.filter((r) => r.city_name === city)}
                               fill={CITY_COLORS[city] ?? "#06B6D4"}
                               fillOpacity={0.65}
+                              isAnimationActive={false}
                             />
                           ))}
                         </ScatterChart>
@@ -938,6 +949,7 @@ export function App() {
                                 name={EPA_SHORT_LABELS[band]}
                                 stackId="epa"
                                 fill={EPA_COLORS[band]}
+                                isAnimationActive={false}
                               />
                             ))}
                           </BarChart>
@@ -991,6 +1003,7 @@ export function App() {
                                 stroke={CITY_COLORS[city] ?? "#06B6D4"}
                                 strokeWidth={1.7}
                                 dot={false}
+                                isAnimationActive={false}
                               />
                             ))}
                           </LineChart>

@@ -103,8 +103,8 @@ def get_metadata() -> dict[str, Any]:
     bounds_df = _query(
         """
         select
-            min(observed_date) as min_date,
-            max(observed_date) as max_date,
+            strftime(min(observed_date), '%Y-%m-%d') as min_date,
+            strftime(max(observed_date), '%Y-%m-%d') as max_date,
             max(ingested_at_utc) as last_ingested_utc,
             count(*) as total_observations
         from gold.fct_hourly_air_quality
@@ -139,7 +139,7 @@ def get_hourly(
             c.longitude,
             c.population_millions,
             c.climate_zone,
-            f.observed_date,
+            strftime(f.observed_date, '%Y-%m-%d') as observed_date,
             d.day_name,
             d.is_weekend,
             f.observed_at_utc,
@@ -187,7 +187,7 @@ def get_daily(
             c.longitude,
             c.population_millions,
             c.climate_zone,
-            m.observed_date,
+            strftime(m.observed_date, '%Y-%m-%d') as observed_date,
             m.hours_observed,
             m.avg_aqi,
             m.max_aqi,

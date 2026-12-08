@@ -1,6 +1,6 @@
 # CityPulse Documentation & Interview Playbook
 
-Welcome to the complete engineering guide for **CityPulse**—an end-to-end, 100% free Data Engineering and Analytics platform tracking hourly weather and US Air Quality Index (AQI) across 5 Indian metro cities (`Delhi`, `Mumbai`, `Bengaluru`, `Chennai`, `Kolkata`).
+Welcome to the complete engineering guide for **CityPulse**—an end-to-end, 100% free Data Engineering and Analytics platform tracking hourly weather and US Air Quality Index (AQI) telemetry across 5 Indian metro cities (`Delhi`, `Mumbai`, `Bengaluru`, `Chennai`, `Kolkata`).
 
 Whether you are **learning Data Engineering from scratch** or **preparing for technical interviews**, read these guides in order:
 
@@ -12,3 +12,4 @@ Whether you are **learning Data Engineering from scratch** or **preparing for te
 | 4 | [04 — Step-by-Step Runbook](04-how-to-run.md) | Exact commands to run the dashboard, batch pipeline, dbt models, streaming demo, tests, and Docker stack |
 | 5 | [05 — Data Engineering Interview Playbook](05-interview-prep.md) | 30-second & 2-minute pitches, 15+ real interview Q&As mapped to your code, cloud scaling blueprint, and whiteboard checklist |
 | 6 | [06 — Resume & Recruiter Guide](06-resume-guide.md) | Plain-English summary and ready-to-copy resume bullet points for Data Engineer, Analytics Engineer, and Data Analyst roles |
+| 7 | [07 — Scoring Formulas, Interactive Modes & Data Processing Logic](07-scoring-and-processing-logic.md) | Exact formulas for EPA bands, rolling averages, Z-scores, Pearson `r`, diurnal matrix, interactive dashboard modes, and DLQ validation rules |
