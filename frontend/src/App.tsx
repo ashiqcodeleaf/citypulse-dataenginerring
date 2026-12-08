@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   Activity,
   AlertTriangle,
+  BookOpen,
   CloudSun,
   Database,
   Download,
@@ -31,6 +32,7 @@ import {
   ZAxis,
 } from "recharts";
 import { DiurnalHeatmap } from "./components/DiurnalHeatmap";
+import { DocsViewer } from "./components/DocsViewer";
 import { IndiaTelemetryMap, type CityMapPoint } from "./components/IndiaTelemetryMap";
 import { MedallionLineage } from "./components/MedallionLineage";
 import {
@@ -70,11 +72,18 @@ const NAV_ITEMS: Array<{ id: ViewTab; label: string; icon: typeof Activity }> = 
   { id: "weather", label: "Weather & Diurnal", icon: CloudSun },
   { id: "anomalies", label: "Anomaly Radar", icon: AlertTriangle },
   { id: "warehouse", label: "Lineage & Warehouse", icon: Database },
+  { id: "docs", label: "Docs & Interview", icon: BookOpen },
 ];
 
 function getInitialTab(): ViewTab {
   const param = new URLSearchParams(window.location.search).get("tab");
-  if (param === "overview" || param === "weather" || param === "anomalies" || param === "warehouse") {
+  if (
+    param === "overview" ||
+    param === "weather" ||
+    param === "anomalies" ||
+    param === "warehouse" ||
+    param === "docs"
+  ) {
     return param;
   }
   return "overview";
@@ -540,7 +549,11 @@ export function App() {
         </header>
 
         <main className="mx-auto w-full max-w-[1440px] flex-1 space-y-5 px-4 py-5 sm:px-6">
-          {/* EPA Scale Strip */}
+          {activeTab === "docs" ? (
+            <DocsViewer />
+          ) : (
+            <>
+              {/* EPA Scale Strip */}
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800/80 bg-[#11151E] px-4 py-2 text-xs">
             <div className="flex flex-wrap items-center gap-4">
               <span className="font-semibold text-zinc-300">US EPA AQI Scale:</span>
@@ -1314,6 +1327,8 @@ export function App() {
                   </section>
                 </div>
               )}
+            </>
+          )}
             </>
           )}
         </main>

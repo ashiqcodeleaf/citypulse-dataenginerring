@@ -81,4 +81,15 @@ export interface WarehouseStat {
   max_ingested_at: string | null;
 }
 
-export type ViewTab = "overview" | "weather" | "anomalies" | "warehouse";
+export type ViewTab = "overview" | "weather" | "anomalies" | "warehouse" | "docs";
+
+export interface DocSummary {
+  filename: string;
+  title: string;
+}
+
+export interface DocContent {
+  filename: string;
+  title: string;
+  content: string;
+}

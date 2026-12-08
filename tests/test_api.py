@@ -43,3 +43,20 @@ def test_warehouse_endpoints_when_duckdb_exists():
 
     export_bad = client.get("/api/export/not_a_table")
     assert export_bad.status_code == 404
+
+
+def test_docs_endpoints():
+    docs_list = client.get("/api/docs")
+    assert docs_list.status_code == 200
+    items = docs_list.json()
+    filenames = [d["filename"] for d in items]
+    assert len(items) >= 9
+    assert filenames[0] == "README.md"
+    assert "08-project-structure-and-storage.md" in filenames
+
+    doc = client.get("/api/docs/08-project-structure-and-storage.md")
+    assert doc.status_code == 200
+    assert "DuckDB" in doc.json()["content"]
+
+    assert client.get("/api/docs/does-not-exist.md").status_code == 404
+    assert client.get("/api/docs/secrets.txt").status_code == 404

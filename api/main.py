@@ -17,6 +17,7 @@ from api.warehouse import (
 
 ROOT_DIR = pathlib.Path(__file__).resolve().parents[1]
 FRONTEND_DIST = ROOT_DIR / "frontend" / "dist"
+DOCS_DIR = ROOT_DIR / "docs"
 
 app = FastAPI(
     title="CityPulse Telemetry API",
@@ -84,6 +85,42 @@ def export_csv(table_name: str) -> Response:
         media_type="text/csv",
         headers={"Content-Disposition": f'attachment; filename="{table_name}.csv"'},
     )
+
+
+def _extract_doc_title(path: pathlib.Path) -> str:
+    """Extract the first Markdown H1 heading or fall back to filename."""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("# "):
+            return stripped[2:].strip()
+    return path.stem
+
+
+@app.get("/api/docs")
+def list_docs() -> list[dict[str, str]]:
+    """List available Markdown documentation guides under docs/."""
+    if not DOCS_DIR.is_dir():
+        return []
+    files = sorted(
+        DOCS_DIR.glob("*.md"),
+        key=lambda p: (0 if p.name == "README.md" else 1, p.name),
+    )
+    return [{"filename": p.name, "title": _extract_doc_title(p)} for p in files]
+
+
+@app.get("/api/docs/{filename}")
+def get_doc(filename: str) -> dict[str, str]:
+    """Return a single Markdown guide safely from docs/."""
+    if pathlib.Path(filename).name != filename or not filename.endswith(".md"):
+        raise HTTPException(status_code=404, detail="Document not found")
+    target = (DOCS_DIR / filename).resolve()
+    if not str(target).startswith(str(DOCS_DIR.resolve())) or not target.is_file():
+        raise HTTPException(status_code=404, detail="Document not found")
+    return {
+        "filename": target.name,
+        "title": _extract_doc_title(target),
+        "content": target.read_text(encoding="utf-8"),
+    }
 
 
 if (FRONTEND_DIST / "assets").is_dir():
