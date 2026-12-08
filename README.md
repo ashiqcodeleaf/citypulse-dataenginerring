@@ -1,6 +1,6 @@
 # CityPulse — End-to-End Air Quality & Weather Data Platform
 
-A 100% free, production-style Data Engineering & Analytics platform tracking hourly weather and US Air Quality Index (AQI) telemetry across 5 Indian metro cities (`Delhi`, `Mumbai`, `Bengaluru`, `Chennai`, `Kolkata`).
+A 100% free, production-style Data Engineering & Full-Stack Analytics platform tracking hourly weather and US Air Quality Index (AQI) telemetry across 5 Indian metro cities (`Delhi`, `Mumbai`, `Bengaluru`, `Chennai`, `Kolkata`).
 
 ## Architecture
 
@@ -15,10 +15,11 @@ flowchart LR
     ING --> BRZ[Bronze Hive-Partitioned Parquet]
     BRZ --> SIL[dbt Silver Views + Seed]
     SIL --> GLD[dbt Gold Star Schema in DuckDB]
-    GLD --> DASH[Streamlit + Plotly Dashboard]
+    GLD --> FAST[FastAPI REST Backend: api/main.py]
+    FAST --> UI[React + TypeScript + Tailwind UI]
     AF[Apache Airflow DAG] -.orchestrates.-> ING
     AF -.orchestrates.-> GLD
-    CI[GitHub Actions CI/CD] -.lint + pytest + dbt tests.-> GLD
+    CI[GitHub Actions CI/CD] -.ruff + pytest + dbt + vite.-> UI
 ```
 
 ## Tech Stack (100% Free / Open Source)
@@ -26,14 +27,15 @@ flowchart LR
 - **Streaming:** Redpanda (Kafka-compatible broker) + `kafka-python-ng` + Dead-Letter Queue (`data/dead_letter/`)
 - **Lakehouse & Warehouse:** Hive-partitioned Parquet + **DuckDB**
 - **Transformation & Data Quality:** **dbt Core** (`dbt-duckdb`), Star Schema, 24h/7d rolling window baselines, Z-score anomaly detection, **25 automated dbt data tests**
+- **Backend API:** **FastAPI** + **Uvicorn** (`api/main.py`, `api/warehouse.py`) with OpenAPI Swagger at `/docs`
+- **Frontend BI:** **React 19** + **TypeScript** + **Tailwind CSS v4** + **Recharts** + **Vite** (`frontend/`)
 - **Orchestration:** **Apache Airflow** (`dags/citypulse_dag.py`, `Dockerfile.airflow`, `docker-compose.yml`)
-- **Analytics BI:** **Streamlit** + **Plotly** dark-slate telemetry dashboard (`dashboard/app.py`)
-- **CI/CD & Testing:** **Ruff**, **Pytest** (7 tests), **GitHub Actions** (`.github/workflows/ci.yml` & `daily_pipeline.yml`)
+- **CI/CD & Testing:** **Ruff**, **Pytest** (8 tests), **GitHub Actions** (`.github/workflows/ci.yml` & `daily_pipeline.yml`)
 
 ## Quickstart (Local Windows / `uv`)
 
 ```powershell
-# 1. Create virtual environment & install dependencies
+# 1. Create Python virtual environment & install backend/pipeline dependencies
 uv python install 3.12
 uv venv --python 3.12 .venv
 uv pip install --python .venv\Scripts\python.exe -r requirements.txt
@@ -47,9 +49,18 @@ cd dbt
 ..\.venv\Scripts\dbt.exe docs generate --profiles-dir . --no-version-check
 cd ..
 
-# 4. Launch Stage 3 Streamlit Analytics Dashboard (http://localhost:8501)
-.venv\Scripts\streamlit.exe run dashboard/app.py --server.port 8501
+# 4. Build the production React frontend
+cd frontend
+npm install
+npm run build
+cd ..
+
+# 5. Launch unified FastAPI + React telemetry app (http://localhost:8000)
+.venv\Scripts\uvicorn.exe api.main:app --host 0.0.0.0 --port 8000
 ```
+
+- **Telemetry Dashboard:** `http://localhost:8000`
+- **Swagger / OpenAPI Docs:** `http://localhost:8000/docs`
 
 ## Streaming & Quality Checks (Local, No Docker Required)
 
@@ -74,18 +85,11 @@ docker compose up -d --build
 - **Airflow UI:** `http://localhost:8080` (`citypulse_daily_etl` DAG scheduled every 6 hours)
 - **Redpanda Console:** `http://localhost:8081` (Kafka topic `citypulse.air_quality.raw`)
 
-Stream live or simulated events into Redpanda:
-
-```powershell
-.venv\Scripts\python.exe streaming/producer.py --simulate --count 3 --interval 2
-.venv\Scripts\python.exe streaming/consumer.py --batch-size 5 --max-messages 15
-```
-
 ## Warehouse Models (`data/citypulse.duckdb`)
 - **Silver (`silver`):** `cities_metadata` (seed), `stg_weather_air_quality` (MD5 `observation_id`, `QUALIFY` deduplication), `int_hourly_aqi_enriched` (US EPA categories, 24h/7d rolling averages, Z-score anomaly flag `Z ≥ 2.0`)
 - **Gold (`gold` Star Schema):** `dim_city`, `dim_date`, `fct_hourly_air_quality` (1,785 rows), `mart_city_daily_summary` (75 rows with `daily_aqi_rank`)
 
 ## Resume Bullet Points
 - Built an end-to-end **Medallion Lakehouse** ingesting multi-city weather & US AQI telemetry from Open-Meteo APIs into **idempotent Hive-partitioned Parquet** and **DuckDB**, modeled via **dbt Core** into a Gold Star Schema (`dim_city`, `dim_date`, `fct_hourly_air_quality`, `mart_city_daily_summary`).
-- Implemented **SQL window-function anomaly detection** (24h/7d rolling baselines and `Z ≥ 2.0` spike flags) alongside **25 automated dbt data quality tests** and a **7-test Pytest + Ruff CI/CD pipeline** in GitHub Actions.
-- Engineered an **Apache Airflow** orchestration DAG (`citypulse_daily_etl`) and a **Redpanda (Kafka)** streaming micro-batch pipeline with **Pydantic schema contracts** and **Dead-Letter Queue** routing, powering an interactive **Streamlit + Plotly** BI dashboard.
+- Implemented **SQL window-function anomaly detection** (24h/7d rolling baselines and `Z ≥ 2.0` spike flags) alongside **25 automated dbt data quality tests** and a **GitHub Actions CI/CD pipeline** (`ruff`, `pytest`, `dbt build`, and `vite build`).
+- Engineered an **Apache Airflow** orchestration DAG, a **Redpanda (Kafka)** micro-batch streaming pipeline with **Pydantic schema contracts** and **Dead-Letter Queue** routing, and a decoupled **FastAPI + React/TypeScript/Tailwind** observability dashboard.

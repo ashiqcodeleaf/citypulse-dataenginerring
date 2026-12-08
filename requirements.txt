@@ -4,8 +4,9 @@ pyarrow
 duckdb
 dbt-duckdb
 pydantic
-streamlit
-plotly
+fastapi
+uvicorn
+httpx
 kafka-python-ng
 pytest
 ruff
